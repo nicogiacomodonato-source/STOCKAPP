@@ -1,0 +1,8 @@
+{
+  "appId": "com.mipapeleria.inventario",
+  "appName": "STOCKAPP",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always"
+  }
+}
