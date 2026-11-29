@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="STOCKAPP">
+<meta name="apple-mobile-web-app-title" content="Mi papelería">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>STOCKAPP</title>
+<title>Mi papelería</title>
 <style>
 :root{
   --bg:#EEF1EC; --surface:#FFFFFF; --ink:#1F2A2E; --muted:#667276; --line:#D5DBD3;
-  --accent:#2F5D62; --accent-ink:#FFFFFF; --agenda:#B5483A; --libreta:#C79A2B; --cuaderno:#2F5D62;
+  --accent:#2F5D62; --accent-ink:#FFFFFF; --agenda:#B5483A; --libreta:#966F14; --cuaderno:#2F5D62;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root{
@@ -20,7 +20,7 @@
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
-.wrap{max-width:960px;margin:0 auto;padding:20px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px calc(32px + env(safe-area-inset-bottom,0px))}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,5vw,2.4rem);margin:0;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
@@ -29,24 +29,25 @@ button,select,input,textarea{font:inherit;color:inherit}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .tools input[type=search]{flex:1 1 220px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.chip{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.tools select{flex:0 1 240px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .ph{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:.9rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
 .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .name{font-family:Georgia,serif;font-size:1.12rem;font-weight:700;margin:0}
 .meta{color:var(--muted);font-size:.88rem;margin:0}
-.cat-Agenda{color:var(--agenda);font-weight:700}
-.cat-Libreta{color:var(--libreta);font-weight:700}
-.cat-Cuaderno{color:var(--cuaderno);font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px}
-.qty{display:flex;align-items:center;gap:8px}
+.cat-warm{color:var(--agenda);font-weight:700}
+.cat-gold{color:var(--libreta);font-weight:700}
+.cat-teal{color:var(--cuaderno);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:8px;border-top:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
 .qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:1.1rem}
 .qty b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
-.del{min-height:44px;background:none;border:0;color:var(--agenda);cursor:pointer;font-size:.85rem;font-weight:600;padding:0 6px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;border:1px dashed var(--line);border-radius:16px}
+.card-actions{display:flex;align-items:center;gap:6px}
+.edit-btn{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:.85rem;font-weight:600}
+.del{min-height:44px;background:none;border:0;color:var(--agenda);cursor:pointer;font-size:.85rem;font-weight:600;padding:0 8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;border:2px dashed var(--line);border-radius:16px}
 dialog{border:0;border-radius:20px;padding:0;width:min(480px,94vw);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 form{padding:20px;display:grid;gap:14px}
@@ -54,7 +55,9 @@ form h2{margin:0;font-family:Georgia,serif}
 label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
 label input,label select,label textarea{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:400}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:none}
+.preview-wrap{position:relative;display:none}
+.preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:block}
+.remove-photo{position:absolute;top:8px;right:8px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
 .actions{display:flex;gap:10px;justify-content:flex-end}
 .hint{font-weight:400;color:var(--muted);font-size:.85rem}
 </style>
@@ -63,8 +66,8 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
 <div class="wrap">
   <header>
     <div>
-      <h1>STOCKAPP</h1>
-      <p class="sub" id="resumen">Inventario de cuadernos, agendas y libretas</p>
+      <h1>Mi papelería</h1>
+      <p class="sub" id="resumen">Inventario de papelería</p>
     </div>
     <button class="btn" id="abrir">+ Agregar producto</button>
   </header>
@@ -77,11 +80,10 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
   </div>
 
   <div class="tools">
-    <input type="search" id="buscar" placeholder="Buscar por nombre…" aria-label="Buscar">
-    <button class="chip" data-f="Todos" aria-pressed="true">Todos</button>
-    <button class="chip" data-f="Cuaderno" aria-pressed="false">Cuadernos</button>
-    <button class="chip" data-f="Agenda" aria-pressed="false">Agendas</button>
-    <button class="chip" data-f="Libreta" aria-pressed="false">Libretas</button>
+    <input type="search" id="buscar" placeholder="Buscar por nombre o característica…" aria-label="Buscar">
+    <select id="filtroTipo" aria-label="Filtrar por tipo de producto">
+      <option value="Todos">Todos los tipos</option>
+    </select>
   </div>
 
   <div class="grid" id="lista"></div>
@@ -89,17 +91,13 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
 
 <dialog id="dlg">
   <form id="frm" method="dialog">
-    <h2>Agregar producto</h2>
+    <h2 id="modalTitle">Agregar producto</h2>
     <label>Nombre
-      <input id="nombre" required maxlength="60" placeholder="Ej. Cuaderno universitario 100 hojas">
+      <input id="nombre" required maxlength="60" placeholder="Ej. Cuaderno A5 tapa dura">
     </label>
     <div class="two">
-      <label>Tipo
-        <select id="tipo" required>
-          <option value="Cuaderno">Cuaderno</option>
-          <option value="Libreta">Libreta</option>
-          <option value="Agenda">Agenda</option>
-        </select>
+      <label>Tipo de producto
+        <select id="tipo" required></select>
       </label>
       <label>Cantidad en stock
         <input id="cant" type="number" inputmode="numeric" min="0" value="1" required>
@@ -107,23 +105,25 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
     </div>
     <label id="hojaWrap">Tipo de hoja
       <select id="hoja">
-        <option>Rayada</option>
-        <option>Cuadriculada</option>
-        <option>Lisa (blanca)</option>
-        <option>Puntos</option>
-        <option>Mixta</option>
+        <option value="Rayada">Rayada</option>
+        <option value="Cuadriculada">Cuadriculada</option>
+        <option value="Lisa">Lisa</option>
+        <option value="Bullet">Bullet</option>
       </select>
     </label>
-    <label>Características <span class="hint">(tamaño, tapa, color, hojas…)</span>
+    <label>Características <span class="hint">(color, diseño, tamaño, detalles…)</span>
       <textarea id="carac" rows="3" maxlength="200"></textarea>
     </label>
     <label>Foto del producto
       <input id="foto" type="file" accept="image/*">
     </label>
-    <img class="preview" id="prev" alt="Vista previa de la foto">
+    <div class="preview-wrap" id="prevWrap">
+      <img class="preview" id="prev" alt="Vista previa de la foto">
+      <button type="button" class="remove-photo" id="quitarFoto">Quitar foto</button>
+    </div>
     <div class="actions">
       <button type="button" class="btn ghost" id="cancelar">Cancelar</button>
-      <button type="submit" class="btn">Guardar producto</button>
+      <button type="submit" class="btn" id="guardarBtn">Guardar producto</button>
     </div>
   </form>
 </dialog>
@@ -131,13 +131,70 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
 <script>
 const KEY = "papeleria:productos";
 const SEED = [];
-let productos = [], filtro = "Todos", fotoData = "";
+const TIPOS = [
+  "Agenda A5",
+  "Cuaderno A5",
+  "Planner A4",
+  "Planner A5",
+  "Libreta A6",
+  "Libreta vertical",
+  "Señaladores imantados",
+  "Señaladores",
+  "Dijes",
+  "Biromes premium",
+  "Biromes",
+  "Lápices",
+  "Cajas ecommerce"
+];
+const CON_HOJA = new Set(["Agenda A5", "Cuaderno A5", "Libreta A6", "Libreta vertical"]);
+const HOJAS = ["Rayada", "Cuadriculada", "Lisa", "Bullet"];
+const LEGACY_TIPOS = { Agenda: "Agenda A5", Cuaderno: "Cuaderno A5", Libreta: "Libreta A6" };
+const LEGACY_HOJAS = { "Lisa (blanca)": "Lisa", Puntos: "Bullet" };
+
+let productos = [], fotoData = "", editingId = null;
 const $ = id => document.getElementById(id);
+
+function normTipo(t) {
+  if (TIPOS.includes(t)) return t;
+  return LEGACY_TIPOS[t] || null;
+}
+function normHoja(h, t) {
+  if (!CON_HOJA.has(t)) return "";
+  const m = LEGACY_HOJAS[h] || h;
+  return HOJAS.includes(m) ? m : HOJAS[0];
+}
+function catClass(t) {
+  if (t.startsWith("Agenda") || t.startsWith("Planner")) return "cat-warm";
+  if (t.startsWith("Libreta") || t === "Dijes" || t.startsWith("Señaladores")) return "cat-gold";
+  return "cat-teal";
+}
+
+TIPOS.forEach(t => {
+  const o1 = document.createElement("option");
+  o1.value = t; o1.textContent = t;
+  $("tipo").appendChild(o1);
+  const o2 = document.createElement("option");
+  o2.value = t; o2.textContent = t;
+  $("filtroTipo").appendChild(o2);
+});
 
 try {
   const saved = localStorage.getItem(KEY);
-  productos = saved ? JSON.parse(saved) : SEED;
-  if (!saved && SEED.length) localStorage.setItem(KEY, JSON.stringify(SEED));
+  const raw = saved ? JSON.parse(saved) : SEED;
+  productos = (Array.isArray(raw) ? raw : []).map(p => {
+    const t = p && normTipo(p.tipo);
+    if (!t || !p.nombre) return null;
+    return {
+      id: String(p.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      nombre: String(p.nombre),
+      tipo: t,
+      cant: Math.max(0, parseInt(p.cant) || 0),
+      hoja: normHoja(p.hoja, t),
+      carac: p.carac ? String(p.carac) : "",
+      foto: typeof p.foto === "string" ? p.foto : ""
+    };
+  }).filter(Boolean);
+  if (!saved && productos.length) localStorage.setItem(KEY, JSON.stringify(productos));
 } catch (e) { productos = []; }
 
 function guardar() {
@@ -148,17 +205,18 @@ function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&l
 
 function pintar() {
   const q = $("buscar").value.trim().toLowerCase();
-  const lista = productos.filter(p => (filtro === "Todos" || p.tipo === filtro) && p.nombre.toLowerCase().includes(q));
+  const filtro = $("filtroTipo").value;
+  const lista = productos.filter(p => (filtro === "Todos" || p.tipo === filtro) && (p.nombre.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q) || p.carac.toLowerCase().includes(q)));
   const total = productos.reduce((s, p) => s + p.cant, 0);
   $("resumen").textContent = productos.length
     ? productos.length + " productos · " + total + " unidades en stock"
-    : "Inventario de cuadernos, agendas y libretas";
+    : "Inventario de papelería";
   $("lista").innerHTML = lista.length ? lista.map(p => `
     <article class="card">
       <div class="ph">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : "Sin foto"}</div>
       <div class="body">
         <h3 class="name">${esc(p.nombre)}</h3>
-        <p class="meta"><span class="cat-${p.tipo}">${p.tipo}</span>${p.hoja ? " · Hoja " + esc(p.hoja) : ""}</p>
+        <p class="meta"><span class="${catClass(p.tipo)}">${esc(p.tipo)}</span>${p.hoja ? " · Hoja " + esc(p.hoja) : ""}</p>
         ${p.carac ? `<p class="meta">${esc(p.carac)}</p>` : ""}
         <div class="row">
           <div class="qty">
@@ -166,11 +224,60 @@ function pintar() {
             <b>${p.cant}</b>
             <button aria-label="Agregar uno" data-a="mas" data-id="${p.id}">+</button>
           </div>
-          <button class="del" data-a="del" data-id="${p.id}">Eliminar</button>
+          <div class="card-actions">
+            <button class="edit-btn" data-a="edit" data-id="${p.id}">Editar</button>
+            <button class="del" data-a="del" data-id="${p.id}">Eliminar</button>
+          </div>
         </div>
       </div>
     </article>`).join("")
     : `<div class="empty">${productos.length ? "No hay productos con ese filtro." : "Aún no hay productos. Toca “Agregar producto” para empezar."}</div>`;
+}
+
+function hojaVisible() {
+  $("hojaWrap").style.display = CON_HOJA.has($("tipo").value) ? "grid" : "none";
+}
+$("tipo").addEventListener("change", hojaVisible);
+
+function mostrarPreview(src) {
+  fotoData = src || "";
+  if (fotoData) {
+    $("prev").src = fotoData;
+    $("prevWrap").style.display = "block";
+  } else {
+    $("prev").removeAttribute("src");
+    $("prevWrap").style.display = "none";
+  }
+}
+
+$("quitarFoto").addEventListener("click", () => {
+  $("foto").value = "";
+  mostrarPreview("");
+});
+
+function abrirModal(producto) {
+  $("frm").reset();
+  if (producto) {
+    editingId = producto.id;
+    $("modalTitle").textContent = "Editar producto";
+    $("guardarBtn").textContent = "Guardar cambios";
+    $("nombre").value = producto.nombre;
+    $("tipo").value = producto.tipo;
+    $("cant").value = String(producto.cant);
+    $("hoja").value = normHoja(producto.hoja, producto.tipo) || HOJAS[0];
+    $("carac").value = producto.carac || "";
+    mostrarPreview(producto.foto || "");
+  } else {
+    editingId = null;
+    $("modalTitle").textContent = "Agregar producto";
+    $("guardarBtn").textContent = "Guardar producto";
+    $("tipo").value = "Cuaderno A5";
+    $("cant").value = "1";
+    $("hoja").value = HOJAS[0];
+    mostrarPreview("");
+  }
+  hojaVisible();
+  $("dlg").showModal();
 }
 
 $("lista").addEventListener("click", e => {
@@ -178,6 +285,7 @@ $("lista").addEventListener("click", e => {
   const p = productos.find(x => x.id === b.dataset.id); if (!p) return;
   if (b.dataset.a === "mas") p.cant++;
   if (b.dataset.a === "menos") p.cant = Math.max(0, p.cant - 1);
+  if (b.dataset.a === "edit") { abrirModal(p); return; }
   if (b.dataset.a === "del") {
     if (b.dataset.armed !== "1") {
       b.dataset.armed = "1";
@@ -190,17 +298,10 @@ $("lista").addEventListener("click", e => {
   guardar(); pintar();
 });
 
-document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
-  filtro = c.dataset.f;
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
-  pintar();
-}));
+$("filtroTipo").addEventListener("change", pintar);
 $("buscar").addEventListener("input", pintar);
 
-function hojaVisible() { $("hojaWrap").style.display = $("tipo").value === "Agenda" ? "none" : "grid"; }
-$("tipo").addEventListener("change", hojaVisible);
-
-$("abrir").addEventListener("click", () => { $("frm").reset(); fotoData = ""; $("prev").style.display = "none"; hojaVisible(); $("dlg").showModal(); });
+$("abrir").addEventListener("click", () => abrirModal(null));
 $("cancelar").addEventListener("click", () => $("dlg").close());
 
 $("foto").addEventListener("change", e => {
@@ -210,19 +311,29 @@ $("foto").addEventListener("change", e => {
     const max = 600, s = Math.min(1, max / Math.max(img.width, img.height));
     const c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s;
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-    fotoData = c.toDataURL("image/jpeg", .75);
-    $("prev").src = fotoData; $("prev").style.display = "block"; URL.revokeObjectURL(url);
+    mostrarPreview(c.toDataURL("image/jpeg", .75));
+    URL.revokeObjectURL(url);
   };
   img.src = url;
 });
 
 $("frm").addEventListener("submit", () => {
   const tipo = $("tipo").value;
-  productos.unshift({
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    nombre: $("nombre").value.trim(), tipo, cant: Math.max(0, parseInt($("cant").value) || 0),
-    hoja: tipo === "Agenda" ? "" : $("hoja").value, carac: $("carac").value.trim(), foto: fotoData
-  });
+  const payload = {
+    id: editingId || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+    nombre: $("nombre").value.trim(),
+    tipo,
+    cant: Math.max(0, parseInt($("cant").value) || 0),
+    hoja: CON_HOJA.has(tipo) ? $("hoja").value : "",
+    carac: $("carac").value.trim(),
+    foto: fotoData
+  };
+  if (editingId) {
+    productos = productos.map(x => x.id === editingId ? payload : x);
+  } else {
+    productos.unshift(payload);
+  }
+  editingId = null;
   guardar(); pintar();
 });
 
@@ -246,11 +357,19 @@ $("archivo").addEventListener("change", e => {
       const d = JSON.parse(r.result);
       const lista = Array.isArray(d) ? d : d.productos;
       if (!Array.isArray(lista)) throw new Error("formato");
-      const validos = lista.filter(p => p && p.nombre && p.tipo).map(p => ({
-        id: String(p.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-        nombre: String(p.nombre), tipo: String(p.tipo), cant: Math.max(0, parseInt(p.cant) || 0),
-        hoja: p.hoja ? String(p.hoja) : "", carac: p.carac ? String(p.carac) : "", foto: typeof p.foto === "string" && p.foto.startsWith("data:image/") ? p.foto : ""
-      })).filter(p => ["Cuaderno", "Libreta", "Agenda"].includes(p.tipo));
+      const validos = lista.map(p => {
+        const t = p && normTipo(p.tipo);
+        if (!t || !p.nombre) return null;
+        return {
+          id: String(p.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+          nombre: String(p.nombre),
+          tipo: t,
+          cant: Math.max(0, parseInt(p.cant) || 0),
+          hoja: normHoja(p.hoja, t),
+          carac: p.carac ? String(p.carac) : "",
+          foto: typeof p.foto === "string" && p.foto.startsWith("data:image/") ? p.foto : ""
+        };
+      }).filter(Boolean);
       const ids = new Set(validos.map(p => p.id));
       productos = validos.concat(productos.filter(p => !ids.has(p.id)));
       guardar(); pintar();
