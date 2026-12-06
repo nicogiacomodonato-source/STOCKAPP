@@ -20,14 +20,17 @@
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
-.wrap{max-width:1040px;margin:0 auto;padding:20px 16px calc(32px + env(safe-area-inset-bottom,0px))}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,5vw,2.4rem);margin:0;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px calc(86px + env(safe-area-inset-bottom,0px))}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,5vw,2.3rem);margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.9rem}
 button,select,input,textarea{font:inherit;color:inherit}
-.btn{min-height:44px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn{min-height:44px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:16px}
+.tab-btn{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted)}
+.tab-btn[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
 .tools input[type=search]{flex:1 1 220px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .tools select{flex:0 1 240px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
@@ -35,8 +38,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 .ph{aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:.9rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
 .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.name{font-family:Georgia,serif;font-size:1.12rem;font-weight:700;margin:0}
-.meta{color:var(--muted);font-size:.88rem;margin:0}
+.name{font-family:Georgia,serif;font-size:1.1rem;font-weight:700;margin:0}
+.meta{color:var(--muted);font-size:.86rem;margin:0}
+.price{font-weight:700;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums;margin:2px 0 0}
 .cat-warm{color:var(--agenda);font-weight:700}
 .cat-gold{color:var(--libreta);font-weight:700}
 .cat-teal{color:var(--cuaderno);font-weight:700}
@@ -47,7 +51,20 @@ button,select,input,textarea{font:inherit;color:inherit}
 .card-actions{display:flex;align-items:center;gap:6px}
 .edit-btn{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:.85rem;font-weight:600}
 .del{min-height:44px;background:none;border:0;color:var(--agenda);cursor:pointer;font-size:.85rem;font-weight:600;padding:0 8px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;border:2px dashed var(--line);border-radius:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 16px;border:2px dashed var(--line);border-radius:16px}
+.sell-layout{display:grid;gap:18px}
+@media(min-width:860px){.sell-layout{grid-template-columns:1.5fr 1fr;align-items:start}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cart-list{list-style:none;margin:0;padding:0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0}
+.day-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sale-item{padding:12px 16px;border-bottom:1px solid var(--line)}
+.sale-item:last-child{border-bottom:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-family:Georgia,serif;font-size:1.5rem;margin-top:4px;font-variant-numeric:tabular-nums}
 dialog{border:0;border-radius:20px;padding:0;width:min(480px,94vw);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 form{padding:20px;display:grid;gap:14px}
@@ -60,6 +77,7 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
 .remove-photo{position:absolute;top:8px;right:8px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
 .actions{display:flex;gap:10px;justify-content:flex-end}
 .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -67,10 +85,16 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
   <header>
     <div>
       <h1>Mi papelería</h1>
-      <p class="sub" id="resumen">Inventario de papelería</p>
+      <p class="sub" id="resumen">Inventario y ventas de papelería</p>
     </div>
     <button class="btn" id="abrir">+ Agregar producto</button>
   </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn" id="tabStock" aria-selected="true">Stock</button>
+    <button class="tab-btn" id="tabVender" aria-selected="false">Vender (Carrito)</button>
+    <button class="tab-btn" id="tabVentas" aria-selected="false">Ventas por día</button>
+  </div>
 
   <div class="tools">
     <button class="btn ghost" id="exportarExcel">Descargar Excel (.xlsx)</button>
@@ -80,14 +104,48 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
     <span class="hint" id="msg" role="status"></span>
   </div>
 
-  <div class="tools">
-    <input type="search" id="buscar" placeholder="Buscar por nombre o característica…" aria-label="Buscar">
-    <select id="filtroTipo" aria-label="Filtrar por tipo de producto">
-      <option value="Todos">Todos los tipos</option>
-    </select>
-  </div>
+  <section id="viewStock">
+    <div class="tools">
+      <input type="search" id="buscar" placeholder="Buscar por nombre o característica…" aria-label="Buscar">
+      <select id="filtroTipo" aria-label="Filtrar por tipo de producto">
+        <option value="Todos">Todos los tipos</option>
+      </select>
+    </div>
+    <div class="grid" id="lista"></div>
+  </section>
 
-  <div class="grid" id="lista"></div>
+  <section id="viewVender" class="hidden">
+    <div class="sell-layout">
+      <div>
+        <div class="tools">
+          <input type="search" id="buscarVenta" placeholder="Buscar producto para vender…" aria-label="Buscar en catálogo de venta">
+          <select id="filtroVenta" aria-label="Filtrar catálogo de venta">
+            <option value="Todos">Todos los tipos</option>
+          </select>
+        </div>
+        <div class="grid" id="listaVenta"></div>
+      </div>
+      <aside class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px">
+          <h2 style="margin:0;font-family:Georgia,serif;font-size:1.2rem">Carrito de venta</h2>
+          <button type="button" class="del" id="vaciarCarrito">Vaciar</button>
+        </div>
+        <div id="carritoBody" style="margin-top:10px"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="viewVentas" class="hidden">
+    <div class="kpi-grid" id="ventasKpis"></div>
+    <div class="tools">
+      <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem">
+        Filtrar fecha:
+        <input type="date" id="filtroFecha" style="min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)">
+      </label>
+      <button type="button" class="btn ghost" id="verTodosDias">Ver todos</button>
+    </div>
+    <div id="listaVentas"></div>
+  </section>
 </div>
 
 <dialog id="dlg">
@@ -100,18 +158,23 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
       <label>Tipo de producto
         <select id="tipo" required></select>
       </label>
+      <label>Precio ($)
+        <input id="precio" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0">
+      </label>
+    </div>
+    <div class="two">
       <label>Cantidad en stock
         <input id="cant" type="number" inputmode="numeric" min="0" value="1" required>
       </label>
+      <label id="hojaWrap">Tipo de hoja
+        <select id="hoja">
+          <option value="Rayada">Rayada</option>
+          <option value="Cuadriculada">Cuadriculada</option>
+          <option value="Lisa">Lisa</option>
+          <option value="Bullet">Bullet</option>
+        </select>
+      </label>
     </div>
-    <label id="hojaWrap">Tipo de hoja
-      <select id="hoja">
-        <option value="Rayada">Rayada</option>
-        <option value="Cuadriculada">Cuadriculada</option>
-        <option value="Lisa">Lisa</option>
-        <option value="Bullet">Bullet</option>
-      </select>
-    </label>
     <label>Características <span class="hint">(color, diseño, tamaño, detalles…)</span>
       <textarea id="carac" rows="3" maxlength="200"></textarea>
     </label>
@@ -131,34 +194,34 @@ label input,label select,label textarea{min-height:44px;padding:10px 12px;border
 
 <script>
 const KEY = "papeleria:productos";
+const SALES_KEY = "papeleria:ventas";
 const SEED = [];
+const SEED_SALES = [];
 const TIPOS = [
-  "Agenda A5",
-  "Cuaderno A5",
-  "Planner A4",
-  "Planner A5",
-  "Libreta A6",
-  "Libreta vertical",
-  "Señaladores imantados",
-  "Señaladores",
-  "Dijes",
-  "Biromes premium",
-  "Biromes",
-  "Lápices",
-  "Cajas ecommerce"
+  "Agenda A5","Cuaderno A5","Planner A4","Planner A5","Libreta A6","Libreta vertical",
+  "Señaladores imantados","Señaladores","Dijes","Biromes premium","Biromes","Lápices","Cajas ecommerce"
 ];
 const CON_HOJA = new Set(["Agenda A5", "Cuaderno A5", "Libreta A6", "Libreta vertical"]);
 const HOJAS = ["Rayada", "Cuadriculada", "Lisa", "Bullet"];
 const LEGACY_TIPOS = { Agenda: "Agenda A5", Cuaderno: "Cuaderno A5", Libreta: "Libreta A6" };
 const LEGACY_HOJAS = { "Lisa (blanca)": "Lisa", Puntos: "Bullet" };
 
-let productos = [], fotoData = "", editingId = null;
+let productos = [], ventas = [], carrito = {}, fotoData = "", editingId = null, tabActual = "stock";
 const $ = id => document.getElementById(id);
 
-function normTipo(t) {
-  if (TIPOS.includes(t)) return t;
-  return LEGACY_TIPOS[t] || null;
+function hoyKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
+function fmtMoney(n) {
+  const v = Number(n) || 0;
+  return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(v);
+}
+function parsePrecio(v) {
+  const n = parseFloat(String(v || 0).replace(",", "."));
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : 0;
+}
+function normTipo(t) { return TIPOS.includes(t) ? t : (LEGACY_TIPOS[t] || null); }
 function normHoja(h, t) {
   if (!CON_HOJA.has(t)) return "";
   const m = LEGACY_HOJAS[h] || h;
@@ -171,12 +234,11 @@ function catClass(t) {
 }
 
 TIPOS.forEach(t => {
-  const o1 = document.createElement("option");
-  o1.value = t; o1.textContent = t;
-  $("tipo").appendChild(o1);
-  const o2 = document.createElement("option");
-  o2.value = t; o2.textContent = t;
-  $("filtroTipo").appendChild(o2);
+  ["tipo", "filtroTipo", "filtroVenta"].forEach(selId => {
+    const opt = document.createElement("option");
+    opt.value = t; opt.textContent = t;
+    $(selId).appendChild(opt);
+  });
 });
 
 try {
@@ -190,6 +252,7 @@ try {
       nombre: String(p.nombre),
       tipo: t,
       cant: Math.max(0, parseInt(p.cant) || 0),
+      precio: parsePrecio(p.precio),
       hoja: normHoja(p.hoja, t),
       carac: p.carac ? String(p.carac) : "",
       foto: typeof p.foto === "string" ? p.foto : ""
@@ -198,26 +261,50 @@ try {
   if (!saved && productos.length) localStorage.setItem(KEY, JSON.stringify(productos));
 } catch (e) { productos = []; }
 
+try {
+  const savedS = localStorage.getItem(SALES_KEY);
+  const rawS = savedS ? JSON.parse(savedS) : SEED_SALES;
+  ventas = Array.isArray(rawS) ? rawS : [];
+  if (!savedS && ventas.length) localStorage.setItem(SALES_KEY, JSON.stringify(ventas));
+} catch (e) { ventas = []; }
+
 function guardar() {
-  try { localStorage.setItem(KEY, JSON.stringify(productos)); }
+  try { localStorage.setItem(KEY, JSON.stringify(productos)); localStorage.setItem(SALES_KEY, JSON.stringify(ventas)); }
   catch (e) { $("msg").textContent = "Almacenamiento lleno. Usa fotos más ligeras."; }
 }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-function pintar() {
+function cambiarTab(tab) {
+  tabActual = tab;
+  $("tabStock").setAttribute("aria-selected", String(tab === "stock"));
+  $("tabVender").setAttribute("aria-selected", String(tab === "vender"));
+  $("tabVentas").setAttribute("aria-selected", String(tab === "ventas"));
+  $("viewStock").classList.toggle("hidden", tab !== "stock");
+  $("viewVender").classList.toggle("hidden", tab !== "vender");
+  $("viewVentas").classList.toggle("hidden", tab !== "ventas");
+  $("abrir").classList.toggle("hidden", tab !== "stock");
+  pintarTodo();
+}
+
+$("tabStock").addEventListener("click", () => cambiarTab("stock"));
+$("tabVender").addEventListener("click", () => cambiarTab("vender"));
+$("tabVentas").addEventListener("click", () => cambiarTab("ventas"));
+
+function pintarStock() {
   const q = $("buscar").value.trim().toLowerCase();
   const filtro = $("filtroTipo").value;
   const lista = productos.filter(p => (filtro === "Todos" || p.tipo === filtro) && (p.nombre.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q) || p.carac.toLowerCase().includes(q)));
   const total = productos.reduce((s, p) => s + p.cant, 0);
   $("resumen").textContent = productos.length
     ? productos.length + " productos · " + total + " unidades en stock"
-    : "Inventario de papelería";
+    : "Inventario y ventas de papelería";
   $("lista").innerHTML = lista.length ? lista.map(p => `
     <article class="card">
       <div class="ph">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : "Sin foto"}</div>
       <div class="body">
         <h3 class="name">${esc(p.nombre)}</h3>
         <p class="meta"><span class="${catClass(p.tipo)}">${esc(p.tipo)}</span>${p.hoja ? " · Hoja " + esc(p.hoja) : ""}</p>
+        <p class="price">${fmtMoney(p.precio)}</p>
         ${p.carac ? `<p class="meta">${esc(p.carac)}</p>` : ""}
         <div class="row">
           <div class="qty">
@@ -235,26 +322,203 @@ function pintar() {
     : `<div class="empty">${productos.length ? "No hay productos con ese filtro." : "Aún no hay productos. Toca “Agregar producto” para empezar."}</div>`;
 }
 
-function hojaVisible() {
-  $("hojaWrap").style.display = CON_HOJA.has($("tipo").value) ? "grid" : "none";
+function pintarVender() {
+  const q = $("buscarVenta").value.trim().toLowerCase();
+  const filtro = $("filtroVenta").value;
+  const lista = productos
+    .filter(p => (filtro === "Todos" || p.tipo === filtro) && (p.nombre.toLowerCase().includes(q) || p.tipo.toLowerCase().includes(q)))
+    .sort((a, b) => Number(b.cant > 0) - Number(a.cant));
+  $("listaVenta").innerHTML = lista.length ? lista.map(p => {
+    const enCarrito = Math.min(carrito[p.id] || 0, p.cant);
+    const disp = Math.max(0, p.cant - enCarrito);
+    return `
+    <article class="card" style="${p.cant <= 0 ? 'opacity:.6' : ''}">
+      <div class="ph">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : "Sin foto"}</div>
+      <div class="body">
+        <h3 class="name">${esc(p.nombre)}</h3>
+        <p class="meta"><span class="${catClass(p.tipo)}">${esc(p.tipo)}</span>${p.hoja ? " · " + esc(p.hoja) : ""}</p>
+        <p class="price">${fmtMoney(p.precio)} <span class="hint">· Stock: ${disp}</span></p>
+        <div class="row" style="border-top:0;padding-top:6px">
+          ${p.cant <= 0 ? '<span class="cat-warm">Sin stock</span>' : enCarrito === 0
+            ? `<button class="btn" style="width:100%" data-v="add" data-id="${p.id}">+ Agregar al carrito</button>`
+            : `<div class="qty" style="width:100%;justify-content:space-between">
+                <button data-v="sub" data-id="${p.id}">−</button>
+                <b>${enCarrito} en carrito</b>
+                <button data-v="add" data-id="${p.id}" ${enCarrito >= p.cant ? "disabled" : ""}>+</button>
+              </div>`}
+        </div>
+      </div>
+    </article>`;
+  }).join("") : '<div class="empty">No hay productos disponibles.</div>';
+
+  const items = productos.map(p => {
+    const qty = Math.min(carrito[p.id] || 0, p.cant);
+    if (!qty) return null;
+    return { p, qty, sub: Math.round(p.precio * qty * 100) / 100 };
+  }).filter(Boolean);
+
+  if (!items.length) {
+    $("carritoBody").innerHTML = '<p class="hint" style="text-align:center;padding:24px 0">Tu carrito está vacío. Selecciona productos del catálogo.</p>';
+    return;
+  }
+  const totalU = items.reduce((s, x) => s + x.qty, 0);
+  const totalM = items.reduce((s, x) => s + x.sub, 0);
+  $("carritoBody").innerHTML = `
+    <ul class="cart-list">
+      ${items.map(x => `<li class="cart-item">
+        <div>
+          <strong style="font-size:.92rem">${esc(x.p.nombre)}</strong>
+          <div class="hint">${x.qty} × ${fmtMoney(x.p.precio)} = <b>${fmtMoney(x.sub)}</b></div>
+        </div>
+        <div class="qty">
+          <button data-v="sub" data-id="${x.p.id}">−</button>
+          <b>${x.qty}</b>
+          <button data-v="add" data-id="${x.p.id}" ${x.qty >= x.p.cant ? "disabled" : ""}>+</button>
+        </div>
+      </li>`).join("")}
+    </ul>
+    <label style="margin-top:12px">Fecha de venta
+      <input type="date" id="fechaVentaInput" value="${hoyKey()}">
+    </label>
+    <label style="margin-top:10px">Nota opcional
+      <input type="text" id="notaVentaInput" maxlength="80" placeholder="Ej. Efectivo / Transferencia">
+    </label>
+    <div class="total-row">
+      <span class="hint">${totalU} unidades</span>
+      <strong style="font-size:1.35rem;font-family:Georgia,serif">${fmtMoney(totalM)}</strong>
+    </div>
+    <button type="button" class="btn" style="width:100%" id="confirmarVentaBtn">Vender y descontar stock</button>
+  `;
+  $("confirmarVentaBtn").addEventListener("click", () => {
+    const fecha = ($("fechaVentaInput") && $("fechaVentaInput").value) || hoyKey();
+    const nota = ($("notaVentaInput") && $("notaVentaInput").value.trim()) || "";
+    const saleItems = items.map(x => ({
+      productId: x.p.id, nombre: x.p.nombre, tipo: x.p.tipo, hoja: x.p.hoja,
+      unitPrice: x.p.precio, qty: x.qty, subtotal: x.sub
+    }));
+    productos = productos.map(p => {
+      const match = saleItems.find(si => si.productId === p.id);
+      return match ? { ...p, cant: Math.max(0, p.cant - match.qty) } : p;
+    });
+    ventas.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date: fecha, timestamp: new Date().toISOString(),
+      items: saleItems, totalUnits: totalU, totalAmount: totalM, note: nota
+    });
+    carrito = {};
+    guardar();
+    $("msg").textContent = "Venta registrada (" + fmtMoney(totalM) + "). Stock actualizado.";
+    pintarTodo();
+  });
 }
+
+function pintarVentas() {
+  const hoy = hoyKey();
+  const hoyList = ventas.filter(v => v.date === hoy);
+  const hoyMonto = hoyList.reduce((s, v) => s + v.totalAmount, 0);
+  const hoyU = hoyList.reduce((s, v) => s + v.totalUnits, 0);
+  const totMonto = ventas.reduce((s, v) => s + v.totalAmount, 0);
+  const totU = ventas.reduce((s, v) => s + v.totalUnits, 0);
+  $("ventasKpis").innerHTML = `
+    <div class="kpi"><span class="hint">Vendido hoy</span><b>${fmtMoney(hoyMonto)}</b><span class="hint">${hoyList.length} ventas · ${hoyU} u.</span></div>
+    <div class="kpi"><span class="hint">Total acumulado</span><b>${fmtMoney(totMonto)}</b><span class="hint">${ventas.length} ventas · ${totU} u.</span></div>
+  `;
+  const f = $("filtroFecha").value;
+  const src = f ? ventas.filter(v => v.date === f) : ventas;
+  const groups = new Map();
+  src.forEach(v => {
+    const g = groups.get(v.date) || { date: v.date, items: [], u: 0, m: 0 };
+    g.items.push(v); g.u += v.totalUnits; g.m += v.totalAmount;
+    groups.set(v.date, g);
+  });
+  const sorted = Array.from(groups.values()).sort((a, b) => b.date.localeCompare(a.date));
+  $("listaVentas").innerHTML = sorted.length ? sorted.map(g => `
+    <div class="day-card">
+      <div class="day-head">
+        <div>
+          <strong>${g.date === hoy ? "Hoy · " + g.date : g.date}</strong>
+          <div class="hint">${g.items.length} ventas · ${g.u} unidades</div>
+        </div>
+        <strong style="font-size:1.15rem;color:var(--accent)">${fmtMoney(g.m)}</strong>
+      </div>
+      ${g.items.map(v => `<div class="sale-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="hint">${new Date(v.timestamp).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}${v.note ? " · " + esc(v.note) : ""}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <b>${fmtMoney(v.totalAmount)}</b>
+            <button class="del" data-anular="${v.id}">Anular</button>
+          </div>
+        </div>
+        ${v.items.map(it => `<div style="display:flex;justify-content:space-between;font-size:.9rem;margin-top:4px">
+          <span><b>${it.qty}×</b> ${esc(it.nombre)}</span>
+          <span class="hint">${fmtMoney(it.subtotal)}</span>
+        </div>`).join("")}
+      </div>`).join("")}
+    </div>
+  `).join("") : '<div class="empty">No hay ventas registradas para mostrar.</div>';
+}
+
+function pintarTodo() {
+  pintarStock();
+  if (tabActual === "vender") pintarVender();
+  if (tabActual === "ventas") pintarVentas();
+}
+
+$("listaVenta").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const p = productos.find(x => x.id === b.dataset.id); if (!p) return;
+  const cur = carrito[p.id] || 0;
+  if (b.dataset.v === "add" && cur < p.cant) carrito[p.id] = cur + 1;
+  if (b.dataset.v === "sub") {
+    if (cur <= 1) delete carrito[p.id];
+    else carrito[p.id] = cur - 1;
+  }
+  pintarVender();
+});
+
+$("carritoBody").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const p = productos.find(x => x.id === b.dataset.id); if (!p) return;
+  const cur = carrito[p.id] || 0;
+  if (b.dataset.v === "add" && cur < p.cant) carrito[p.id] = cur + 1;
+  if (b.dataset.v === "sub") {
+    if (cur <= 1) delete carrito[p.id];
+    else carrito[p.id] = cur - 1;
+  }
+  pintarVender();
+});
+
+$("vaciarCarrito").addEventListener("click", () => { carrito = {}; pintarVender(); });
+$("filtroFecha").addEventListener("change", pintarVentas);
+$("verTodosDias").addEventListener("click", () => { $("filtroFecha").value = ""; pintarVentas(); });
+
+$("listaVentas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-anular]"); if (!b) return;
+  if (b.dataset.armed !== "1") {
+    b.dataset.armed = "1"; b.textContent = "¿Devolver stock?";
+    setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "Anular"; } }, 3000);
+    return;
+  }
+  const sale = ventas.find(v => v.id === b.dataset.anular);
+  if (sale) {
+    productos = productos.map(p => {
+      const returned = sale.items.filter(it => it.productId === p.id).reduce((s, it) => s + it.qty, 0);
+      return returned ? { ...p, cant: p.cant + returned } : p;
+    });
+    ventas = ventas.filter(v => v.id !== sale.id);
+    guardar(); pintarTodo();
+  }
+});
+
+function hojaVisible() { $("hojaWrap").style.display = CON_HOJA.has($("tipo").value) ? "grid" : "none"; }
 $("tipo").addEventListener("change", hojaVisible);
 
 function mostrarPreview(src) {
   fotoData = src || "";
-  if (fotoData) {
-    $("prev").src = fotoData;
-    $("prevWrap").style.display = "block";
-  } else {
-    $("prev").removeAttribute("src");
-    $("prevWrap").style.display = "none";
-  }
+  if (fotoData) { $("prev").src = fotoData; $("prevWrap").style.display = "block"; }
+  else { $("prev").removeAttribute("src"); $("prevWrap").style.display = "none"; }
 }
-
-$("quitarFoto").addEventListener("click", () => {
-  $("foto").value = "";
-  mostrarPreview("");
-});
+$("quitarFoto").addEventListener("click", () => { $("foto").value = ""; mostrarPreview(""); });
 
 function abrirModal(producto) {
   $("frm").reset();
@@ -264,6 +528,7 @@ function abrirModal(producto) {
     $("guardarBtn").textContent = "Guardar cambios";
     $("nombre").value = producto.nombre;
     $("tipo").value = producto.tipo;
+    $("precio").value = producto.precio > 0 ? String(producto.precio) : "";
     $("cant").value = String(producto.cant);
     $("hoja").value = normHoja(producto.hoja, producto.tipo) || HOJAS[0];
     $("carac").value = producto.carac || "";
@@ -273,6 +538,7 @@ function abrirModal(producto) {
     $("modalTitle").textContent = "Agregar producto";
     $("guardarBtn").textContent = "Guardar producto";
     $("tipo").value = "Cuaderno A5";
+    $("precio").value = "";
     $("cant").value = "1";
     $("hoja").value = HOJAS[0];
     mostrarPreview("");
@@ -289,19 +555,19 @@ $("lista").addEventListener("click", e => {
   if (b.dataset.a === "edit") { abrirModal(p); return; }
   if (b.dataset.a === "del") {
     if (b.dataset.armed !== "1") {
-      b.dataset.armed = "1";
-      b.textContent = "¿Confirmar?";
+      b.dataset.armed = "1"; b.textContent = "¿Confirmar?";
       setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "Eliminar"; } }, 3000);
       return;
     }
     productos = productos.filter(x => x !== p);
   }
-  guardar(); pintar();
+  guardar(); pintarTodo();
 });
 
-$("filtroTipo").addEventListener("change", pintar);
-$("buscar").addEventListener("input", pintar);
-
+$("filtroTipo").addEventListener("change", pintarStock);
+$("buscar").addEventListener("input", pintarStock);
+$("filtroVenta").addEventListener("change", pintarVender);
+$("buscarVenta").addEventListener("input", pintarVender);
 $("abrir").addEventListener("click", () => abrirModal(null));
 $("cancelar").addEventListener("click", () => $("dlg").close());
 
@@ -325,17 +591,15 @@ $("frm").addEventListener("submit", () => {
     nombre: $("nombre").value.trim(),
     tipo,
     cant: Math.max(0, parseInt($("cant").value) || 0),
+    precio: parsePrecio($("precio").value),
     hoja: CON_HOJA.has(tipo) ? $("hoja").value : "",
     carac: $("carac").value.trim(),
     foto: fotoData
   };
-  if (editingId) {
-    productos = productos.map(x => x.id === editingId ? payload : x);
-  } else {
-    productos.unshift(payload);
-  }
+  if (editingId) productos = productos.map(x => x.id === editingId ? payload : x);
+  else productos.unshift(payload);
   editingId = null;
-  guardar(); pintar();
+  guardar(); pintarTodo();
 });
 
 function crc32Bytes(u8) {
@@ -346,120 +610,83 @@ function crc32Bytes(u8) {
   }
   return (c ^ 0xffffffff) >>> 0;
 }
-
 function makeStoredZip(entries) {
-  const enc = new TextEncoder();
-  const locals = [];
-  const centrals = [];
+  const enc = new TextEncoder(), locals = [], centrals = [];
   let offset = 0;
   entries.forEach(entry => {
-    const nameBytes = enc.encode(entry.name);
-    const dataBytes = enc.encode(entry.data);
-    const crc = crc32Bytes(dataBytes);
-    const lh = new Uint8Array(30 + nameBytes.length);
-    const lv = new DataView(lh.buffer);
-    lv.setUint32(0, 0x04034b50, true);
-    lv.setUint16(4, 20, true);
-    lv.setUint16(6, 0x0800, true);
-    lv.setUint16(8, 0, true);
-    lv.setUint32(14, crc, true);
-    lv.setUint32(18, dataBytes.length, true);
-    lv.setUint32(22, dataBytes.length, true);
-    lv.setUint16(26, nameBytes.length, true);
-    lh.set(nameBytes, 30);
-    locals.push(lh, dataBytes);
-
-    const ch = new Uint8Array(46 + nameBytes.length);
-    const cv = new DataView(ch.buffer);
-    cv.setUint32(0, 0x02014b50, true);
-    cv.setUint16(4, 20, true);
-    cv.setUint16(6, 20, true);
-    cv.setUint16(8, 0x0800, true);
-    cv.setUint16(10, 0, true);
-    cv.setUint32(16, crc, true);
-    cv.setUint32(20, dataBytes.length, true);
-    cv.setUint32(24, dataBytes.length, true);
-    cv.setUint16(28, nameBytes.length, true);
-    cv.setUint32(42, offset, true);
-    ch.set(nameBytes, 46);
-    centrals.push(ch);
-    offset += lh.length + dataBytes.length;
+    const nb = enc.encode(entry.name), db = enc.encode(entry.data), crc = crc32Bytes(db);
+    const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, db.length, true); lv.setUint32(22, db.length, true);
+    lv.setUint16(26, nb.length, true); lh.set(nb, 30); locals.push(lh, db);
+    const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint32(16, crc, true); cv.setUint32(20, db.length, true);
+    cv.setUint32(24, db.length, true); cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true);
+    ch.set(nb, 46); centrals.push(ch); offset += lh.length + db.length;
   });
   const cdSize = centrals.reduce((s, b) => s + b.length, 0);
-  const eocd = new Uint8Array(22);
-  const ev = new DataView(eocd.buffer);
-  ev.setUint32(0, 0x06054b50, true);
-  ev.setUint16(8, entries.length, true);
-  ev.setUint16(10, entries.length, true);
-  ev.setUint32(12, cdSize, true);
-  ev.setUint32(16, offset, true);
-  return new Blob([...locals, ...centrals, eocd], {
-    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  });
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true); ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  return new Blob([...locals, ...centrals, eocd], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
-
 function escXml(v) {
-  return String(v)
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+  return String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 }
-
-function xmlStrCell(ref, txt, s) {
-  return '<c r="' + ref + '" t="inlineStr" s="' + (s || 0) + '"><is><t xml:space="preserve">' + escXml(txt) + '</t></is></c>';
-}
+function xmlStr(ref, txt, s) { return '<c r="'+ref+'" t="inlineStr" s="'+(s||0)+'"><is><t xml:space="preserve">'+escXml(txt)+'</t></is></c>'; }
 
 $("exportarExcel").addEventListener("click", () => {
-  if (!productos.length) { $("msg").textContent = "No hay productos para exportar."; return; }
-  const cols = ["Nombre", "Tipo de producto", "Tipo de hoja", "Stock", "Características", "Foto"];
-  const rows = ['<row r="1">' + cols.map((h, idx) => xmlStrCell(String.fromCharCode(65 + idx) + "1", h, 1)).join("") + '</row>'];
+  if (!productos.length && !ventas.length) { $("msg").textContent = "No hay datos para exportar."; return; }
+  const s1Rows = ['<row r="1">' + ["Nombre","Tipo de producto","Tipo de hoja","Precio unitario","Stock actual","Valor en stock","Características","Foto"].map((h,i)=>xmlStr(String.fromCharCode(65+i)+"1",h,1)).join("") + '</row>'];
   productos.forEach((p, i) => {
-    const r = i + 2;
-    rows.push(
-      '<row r="' + r + '">' +
-      xmlStrCell("A" + r, p.nombre, 0) +
-      xmlStrCell("B" + r, p.tipo, 0) +
-      xmlStrCell("C" + r, p.hoja || "—", 0) +
-      '<c r="D' + r + '" t="n" s="0"><v>' + p.cant + '</v></c>' +
-      xmlStrCell("E" + r, p.carac || "", 0) +
-      xmlStrCell("F" + r, p.foto ? "Sí" : "No", 0) +
-      '</row>'
-    );
+    const r = i + 2, val = Math.round((p.precio||0)*p.cant*100)/100;
+    s1Rows.push('<row r="'+r+'">'+xmlStr("A"+r,p.nombre,0)+xmlStr("B"+r,p.tipo,0)+xmlStr("C"+r,p.hoja||"—",0)+'<c r="D'+r+'" t="n" s="2"><v>'+(p.precio||0)+'</v></c><c r="E'+r+'" t="n" s="0"><v>'+p.cant+'</v></c><c r="F'+r+'" t="n" s="2"><f>D'+r+'*E'+r+'</f><v>'+val+'</v></c>'+xmlStr("G"+r,p.carac||"",0)+xmlStr("H"+r,p.foto?"Sí":"No",0)+'</row>');
   });
-  const totalRow = productos.length + 2;
-  const totalUnits = productos.reduce((s, p) => s + p.cant, 0);
-  rows.push(
-    '<row r="' + totalRow + '">' +
-    xmlStrCell("A" + totalRow, "TOTAL", 1) +
-    xmlStrCell("B" + totalRow, productos.length + " productos", 1) +
-    '<c r="D' + totalRow + '" t="n" s="1"><f>SUM(D2:D' + (productos.length + 1) + ')</f><v>' + totalUnits + '</v></c>' +
-    '</row>'
-  );
-  const sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="32" customWidth="1"/><col min="2" max="2" width="22" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="4" width="11" customWidth="1"/><col min="5" max="5" width="42" customWidth="1"/><col min="6" max="6" width="10" customWidth="1"/></cols><sheetData>' + rows.join("") + '</sheetData></worksheet>';
+  if (productos.length) {
+    const tr = productos.length + 2, ld = productos.length + 1;
+    const tU = productos.reduce((s,p)=>s+p.cant,0), tV = Math.round(productos.reduce((s,p)=>s+(p.precio||0)*p.cant,0)*100)/100;
+    s1Rows.push('<row r="'+tr+'">'+xmlStr("A"+tr,"TOTAL",1)+'<c r="E'+tr+'" t="n" s="1"><f>SUM(E2:E'+ld+')</f><v>'+tU+'</v></c><c r="F'+tr+'" t="n" s="3"><f>SUM(F2:F'+ld+')</f><v>'+tV+'</v></c></row>');
+  }
+  const s2Rows = ['<row r="1">' + ["Fecha","Ventas","Unidades","Total vendido"].map((h,i)=>xmlStr(String.fromCharCode(65+i)+"1",h,1)).join("") + '</row>'];
+  const dayMap = new Map();
+  ventas.forEach(v => {
+    const d = dayMap.get(v.date) || { c: 0, u: 0, a: 0 };
+    d.c++; d.u += v.totalUnits; d.a += v.totalAmount; dayMap.set(v.date, d);
+  });
+  const days = Array.from(dayMap.entries()).sort((a,b)=>b[0].localeCompare(a[0]));
+  days.forEach(([dt, d], i) => {
+    const r = i + 2;
+    s2Rows.push('<row r="'+r+'">'+xmlStr("A"+r,dt,0)+'<c r="B'+r+'" t="n" s="0"><v>'+d.c+'</v></c><c r="C'+r+'" t="n" s="0"><v>'+d.u+'</v></c><c r="D'+r+'" t="n" s="2"><v>'+(Math.round(d.a*100)/100)+'</v></c></row>');
+  });
+  const s3Rows = ['<row r="1">' + ["Fecha","Producto","Tipo","Cantidad","Precio unitario","Subtotal","Nota"].map((h,i)=>xmlStr(String.fromCharCode(65+i)+"1",h,1)).join("") + '</row>'];
+  let r3 = 2;
+  ventas.forEach(v => v.items.forEach(it => {
+    s3Rows.push('<row r="'+r3+'">'+xmlStr("A"+r3,v.date,0)+xmlStr("B"+r3,it.nombre,0)+xmlStr("C"+r3,it.tipo,0)+'<c r="D'+r3+'" t="n" s="0"><v>'+it.qty+'</v></c><c r="E'+r3+'" t="n" s="2"><v>'+it.unitPrice+'</v></c><c r="F'+r3+'" t="n" s="2"><f>D'+r3+'*E'+r3+'</f><v>'+it.subtotal+'</v></c>'+xmlStr("G"+r3,v.note||"",0)+'</row>');
+    r3++;
+  }));
+
   const blob = makeStoredZip([
-    { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { name: "[Content_Types].xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
     { name: "_rels/.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
-    { name: "xl/workbook.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Inventario" sheetId="1" r:id="rId1"/></sheets></workbook>' },
-    { name: "xl/_rels/workbook.xml.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
-    { name: "xl/styles.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>' },
-    { name: "xl/worksheets/sheet1.xml", data: sheetXml }
+    { name: "xl/workbook.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Stock actual" sheetId="1" r:id="rId1"/><sheet name="Resumen por día" sheetId="2" r:id="rId2"/><sheet name="Detalle de ventas" sheetId="3" r:id="rId3"/></sheets></workbook>' },
+    { name: "xl/_rels/workbook.xml.rels", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: "xl/styles.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/></cellXfs></styleSheet>' },
+    { name: "xl/worksheets/sheet1.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+s1Rows.join("")+'</sheetData></worksheet>' },
+    { name: "xl/worksheets/sheet2.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+s2Rows.join("")+'</sheetData></worksheet>' },
+    { name: "xl/worksheets/sheet3.xml", data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+s3Rows.join("")+'</sheetData></worksheet>' }
   ]);
-  const fecha = new Date().toISOString().slice(0, 10);
-  const nombre = "stock-papeleria-" + fecha + ".xlsx";
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  const fecha = hoyKey(), nombre = "papeleria-stock-ventas-" + fecha + ".xlsx";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
   $("msg").textContent = "Excel descargado: " + nombre;
 });
 
 $("exportar").addEventListener("click", () => {
-  if (!productos.length) { $("msg").textContent = "No hay productos para guardar."; return; }
-  const fecha = new Date().toISOString().slice(0, 10);
+  if (!productos.length && !ventas.length) { $("msg").textContent = "No hay datos para guardar."; return; }
+  const fecha = hoyKey();
   const nombre = "inventario-papeleria-" + fecha + ".json";
-  const contenido = JSON.stringify({ version: 1, exportado: fecha, productos }, null, 2);
+  const contenido = JSON.stringify({ version: 2, exportado: fecha, productos, ventas }, null, 2);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([contenido], { type: "application/json" }));
   a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
@@ -480,17 +707,19 @@ $("archivo").addEventListener("change", e => {
         if (!t || !p.nombre) return null;
         return {
           id: String(p.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-          nombre: String(p.nombre),
-          tipo: t,
-          cant: Math.max(0, parseInt(p.cant) || 0),
-          hoja: normHoja(p.hoja, t),
+          nombre: String(p.nombre), tipo: t, cant: Math.max(0, parseInt(p.cant) || 0),
+          precio: parsePrecio(p.precio), hoja: normHoja(p.hoja, t),
           carac: p.carac ? String(p.carac) : "",
           foto: typeof p.foto === "string" && p.foto.startsWith("data:image/") ? p.foto : ""
         };
       }).filter(Boolean);
       const ids = new Set(validos.map(p => p.id));
       productos = validos.concat(productos.filter(p => !ids.has(p.id)));
-      guardar(); pintar();
+      if (!Array.isArray(d) && Array.isArray(d.ventas)) {
+        const vIds = new Set(d.ventas.map(v => v.id));
+        ventas = d.ventas.concat(ventas.filter(v => !vIds.has(v.id)));
+      }
+      guardar(); pintarTodo();
       $("msg").textContent = "Se cargaron " + validos.length + " productos.";
     } catch (err) { $("msg").textContent = "El archivo no es una copia válida."; }
     $("archivo").value = "";
@@ -498,7 +727,7 @@ $("archivo").addEventListener("change", e => {
   r.readAsText(f);
 });
 
-pintar();
+pintarTodo();
 </script>
 </body>
 </html>
